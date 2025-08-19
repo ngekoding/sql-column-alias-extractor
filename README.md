@@ -61,8 +61,8 @@ print_r($aliases);
 You can use the provided adapter for seamless CodeIgniter 3 and CodeIgniter 4 support by just passing the query builder instance:
 
 ```php
-use Ngekoding\SqlColumnAliasExtractor\Adapters\CodeIgniter3AliasExtractor;
-// use Ngekoding\SqlColumnAliasExtractor\Adapters\CodeIgniter4AliasExtractor;
+use Ngekoding\SqlColumnAliasExtractor\Adapter\CodeIgniter3Adapter;
+// use Ngekoding\SqlColumnAliasExtractor\Adapter\CodeIgniter4Adapter;
 
 // IMPORTANT! We don't call the `get` function here.
 $queryBuilder = $this->db
@@ -70,7 +70,7 @@ $queryBuilder = $this->db
     ->from('users u')
     ->join('companies c', 'c.user_id=u.id');
 
-$aliases = CodeIgniter3AliasExtractor::extract($queryBuilder);
+$aliases = CodeIgniter3Adapter::extract($queryBuilder);
 
 print_r($aliases);
 // [
